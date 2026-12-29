@@ -78,7 +78,7 @@ The spec is `spec.SCHEMA` of the engine (`payroll-cockpit/engine/src/central_rev
 
 ```json
 {"summary": "what changes for whom, one plain sentence",
- "criteria": [{"id": "AC-1", "given": "the state", "when": "the action", "then": "the observable result"}],
+ "criteria": [{"id": "AC-1", "given": "the state", "when": "the action", "then": "the observable result", "checked_by": "test"}],
  "non_goals": ["what someone might expect but this does not do"],
  "likely_files": ["payroll-api src/…"],
  "assumptions": ["everything decided without asking, each with its reason"],
@@ -94,7 +94,10 @@ The spec is `spec.SCHEMA` of the engine (`payroll-cockpit/engine/src/central_rev
   pattern to reuse (`file:line` of the sibling that already does it), the existing tests to update, each by its full path in the repo (only a test named so may be edited), and why, where
   the data the change needs comes from, and the staging target. The builder decides the how with the code in front
   of it; a fixed plan is followed even when it is wrong.
-- Docs to update go in `assumptions`, never in `criteria`: the approver needs a test for every criterion.
+- `checked_by`, on every criterion, says how it is shown (engine decision 0079): `test`, a new test that fails without the
+  change (any behaviour); `check`, one of the repo's own CI checks (lint, static analysis); `review`, read in the diff, only
+  for documentation and comments. Left out it is `test`, and a docs-only change then loops on a test nobody can write.
+- Docs to update alongside a behaviour go in `assumptions`; a criterion about docs is only for a docs-only change.
 - Read `api "$HUB/api/brain/index"` and list the Brain records the spec relies on.
 
 Show him the spec in Spanish (what it does, the criteria in one line each, what it does not do), then the issue as
